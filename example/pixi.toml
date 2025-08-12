@@ -1,0 +1,18 @@
+[workspace]
+authors = ["Samar Abdelkawy <selsafy2@illinois.edu>"]
+channels = ["conda-forge"]
+name = "example"
+platforms = ["osx-arm64", "linux-64", "win-64"]
+version = "0.1.0"
+
+[tasks]
+lab = { cmd = "jupyter lab", description = "Launch JupyterLab" }
+start = { depends-on = [{ task = "lab" }], description = "Start task of project" }
+A ={cmd = "echo 'Hello World' ", description = "trial"}
+
+[dependencies]
+python = ">=3.13.5,<3.14"
+numpy = ">=2.3.2,<3"
+jupyterlab = ">=4.4.5,<5"
+ipykernel = ">=6.30.1,<7"
+notebook = ">=7.4.5,<8"
